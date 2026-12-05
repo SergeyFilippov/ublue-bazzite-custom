@@ -32,7 +32,12 @@ This image is built weekly on Saturdays. Last 4 images are kept.
 #### How-to
 
 ##### Rebase to this image:
+First switch from stock Bazzite (which does not yet include this image's Cosign public key and policy), reboot, then rebase to the signed reference:
 ```shell
+# 1. Initial switch (then reboot)
+sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/sergeyfilippov/ublue-bazzite-custom:custom
+
+# 2. After rebooting into the custom image, switch to signed updates
 sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/sergeyfilippov/ublue-bazzite-custom:custom
 ```
 
